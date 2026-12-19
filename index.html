@@ -479,6 +479,18 @@
   // weekday/weekend split in the email (scripts/motivationEmail.js), which
   // also renders one underlying thought through two different templates.
 
+  // Christmas weekend picture: shown only on these dates, change them next year.
+  const CHRISTMAS_HERO_DATES = ['2026-12-19', '2026-12-20'];
+  function setWeekendHero() {
+    const d = new Date();
+    const day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const src = CHRISTMAS_HERO_DATES.includes(day) ? 'weekend-hero-christmas.jpg' : 'weekend-hero.jpg';
+    const img = document.querySelector('#hero-wrap img');
+    if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+  }
+  setWeekendHero();
+  document.addEventListener('visibilitychange', setWeekendHero);
+
   function isWeekend(d = new Date()) {
     const day = d.getDay(); // local device time — fine for a personal single-user app
     return day === 0 || day === 6;
