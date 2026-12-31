@@ -340,6 +340,22 @@
     .card.weekend .card-footer { color: #2E3A46; }
     .card.weekend .card-footer > div:first-child { color: #8A8F94; }
 
+    /* Weekday Thought card: sunrise picture behind the lower half. The card is
+       made taller (same shape as the shared picture, capped to the screen) so
+       the horizon sits below the thought, above the disclaimer. */
+    .card.daily {
+      background: var(--card-bg) url('weekday-hero.jpg') no-repeat center bottom 40px / 100% auto;
+      min-height: min(calc(min(480px, 100vw - 48px) * 1.48), calc(100vh - 110px));
+      min-height: min(calc(min(480px, 100vw - 48px) * 1.48), calc(100dvh - 110px));
+    }
+    .card.daily .card-footer { margin-top: auto; opacity: 1; color: rgba(255,255,255,0.65); }
+    .card.daily .card-footer > div:first-child { color: #7d859b !important; }
+    @media (max-width: 385px) {
+      .card.daily { background-position: center bottom 8px; }
+      .card.daily .banner { font-size: 14px; }
+      .card.daily .block-2 { font-size: 21px; }
+    }
+
     /* News/Quiz reuse the standard dark card + block-1/2/3, just without the
        STRC/SATA/BMNP/CHAD/MORE tracking banner, which isn't relevant to that content. */
     .card.news .banner, .card.quiz .banner { display: none; }
@@ -556,8 +572,8 @@
     document.getElementById('mode-select').value = mode;
 
     const card = document.getElementById('card');
-    card.classList.remove('weekend', 'news', 'quiz');
-    if (mode !== 'thought') card.classList.add(mode);
+    card.classList.remove('daily', 'weekend', 'news', 'quiz');
+    card.classList.add(mode === 'thought' ? 'daily' : mode);
 
     const editable = mode === 'thought' || mode === 'weekend';
     document.getElementById('dev-edit-btn').style.display = editable ? '' : 'none';
